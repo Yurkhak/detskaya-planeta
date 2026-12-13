@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алфавит с Юрхъаком — Детская планета</title><style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#dff5ff,#f1e5ff);
+ color:#35445c;
+}
+
+header{
+ background:white;
+ text-align:center;
+ padding:20px;
+}
+
+header h1{
+ color:#6b55bd;
+ margin:0;
+}
+
+.hero{
+ text-align:center;
+ padding:25px 15px;
+ background:linear-gradient(135deg,#8b75e8,#c39bf5);
+ color:white;
+}
+
+.bear{font-size:80px}
+
+.container{
+ max-width:1000px;
+ margin:25px auto;
+ padding:15px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:12px;
+}
+
+.letter{
+ background:white;
+ border-radius:20px;
+ padding:15px 8px;
+ text-align:center;
+ box-shadow:0 4px 12px #0001;
+}
+
+.big{
+ font-size:55px;
+ font-weight:bold;
+ color:#7858ce;
+}
+
+.picture{font-size:38px}
+
+.word{
+ font-size:18px;
+ font-weight:bold;
+}
+
+button{
+ border:0;
+ border-radius:25px;
+ padding:12px 20px;
+ background:#795bd0;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+
+.game{
+ background:white;
+ padding:25px 15px;
+ border-radius:25px;
+ margin-top:30px;
+ text-align:center;
+ box-shadow:0 4px 12px #0001;
+}
+
+.question{
+ font-size:75px;
+ margin:15px;
+}
+
+.options{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ max-width:400px;
+ margin:20px auto;
+}
+
+.options button{
+ font-size:30px;
+ padding:18px;
+}
+
+#message{
+ min-height:30px;
+ font-size:19px;
+}
+
+.back{
+ display:block;
+ width:max-content;
+ margin:25px auto;
+ padding:13px 22px;
+ background:#55419e;
+ color:white;
+ border-radius:25px;
+ text-decoration:none;
+}
+
+footer{
+ text-align:center;
+ background:white;
+ padding:20px;
+}
+</style></head><body><header>
+<h1>🔤 АЛФАВИТ С ЮРХЪАКОМ</h1>
+<p>Учимся читать и узнавать буквы!</p>
+</header><section class="hero">
+<div class="bear">🐻</div>
+<h2>Привет, друзья!</h2>
+<p>Я Юрхъак! Давай вместе выучим русский алфавит!</p>
+</section><main class="container"><h2 style="text-align:center">✨ Знакомимся с буквами</h2><div class="grid" id="alphabet"></div><section class="game">
+<h2>🎮 Игра «Найди букву»</h2>
+<p>Посмотри на картинку и найди первую букву слова.</p><div class="question" id="picture">🍎</div>
+<h3 id="word">Яблоко</h3><div class="options" id="options"></div><p id="message">Выбери правильную букву!</p>
+<p>⭐ Очки: <span id="score">0</span></p><button onclick="nextQuestion()">Следующий вопрос ➡️</button>
+
+</section><a class="back" href="zemlya.html">⬅ На Земную планету</a>
+
+</main><footer>
+🐻 Учись с радостью вместе с Юрхъаком!
+</footer><script>
+
+const letters=[
+["А","🍉","Арбуз"],
+["Б","🥁","Барабан"],
+["В","🚲","Велосипед"],
+["Г","🍄","Гриб"],
+["Д","🏠","Дом"],
+["Е","🦝","Енот"],
+["Ё","🦔","Ёж"],
+["Ж","🦒","Жираф"],
+["З","⭐","Звезда"],
+["И","🧸","Игрушка"],
+["Й","🧘","Йога"],
+["К","🐱","Кот"],
+["Л","🦊","Лиса"],
+["М","🐻","Медведь"],
+["Н","🦏","Носорог"],
+["О","🍊","Апельсин"],
+["П","🐧","Пингвин"],
+["Р","🐟","Рыба"],
+["С","🐘","Слон"],
+["Т","🐯","Тигр"],
+["У","🐌","Улитка"],
+["Ф","🔦","Фонарь"],
+["Х","🍞","Хлеб"],
+["Ц","🌸","Цветок"],
+["Ч","☕","Чашка"],
+["Ш","🎈","Шар"],
+["Щ","🐊","Щука"],
+["Ъ","📖","Твёрдый знак"],
+["Ы","🧀","Сыр"],
+["Ь","🐦","Мягкий знак"],
+["Э","🚂","Экскаватор"],
+["Ю","🌀","Юла"],
+["Я","🍎","Яблоко"]
+];
+
+const alphabet=document.getElementById("alphabet");
+
+letters.forEach(item=>{
+ const card=document.createElement("div");
+ card.className="letter";
+
+ card.innerHTML=`
+ <div class="big">${item[0]}</div>
+ <div class="picture">${item[1]}</div>
+ <div class="word">${item[2]}</div>
+ <button onclick="speak('${item[0]} — ${item[2]}')">🔊</button>
+ `;
+
+ alphabet.appendChild(card);
+});
+
+function speak(text){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+  const voice=new SpeechSynthesisUtterance(text);
+  voice.lang="ru-RU";
+  voice.rate=0.8;
+  speechSynthesis.speak(voice);
+ }
+}
+
+let current=0;
+let score=0;
+let answered=false;
+  const questions=[
+["🍉","Арбуз","А"],
+["🥁","Барабан","Б"],
+["🚲","Велосипед","В"],
+["🍄","Гриб","Г"],
+["🏠","Дом","Д"],
+["🦝","Енот","Е"],
+["🦔","Ёж","Ё"],
+["🦒","Жираф","Ж"],
+["⭐","Звезда","З"],
+["🧸","Игрушка","И"],
+["🧘","Йога","Й"],
+["🐱","Кот","К"],
+["🦊","Лиса","Л"],
+["🐻","Медведь","М"],
+["🦏","Носорог","Н"],
+["🍊","Апельсин","О"],
+["🐧","Пингвин","П"],
+["🐟","Рыба","Р"],
+["🐘","Слон","С"],
+["🐯","Тигр","Т"],
+["🐌","Улитка","У"],
+["🔦","Фонарь","Ф"],
+["🍞","Хлеб","Х"],
+["🌸","Цветок","Ц"],
+["☕","Чашка","Ч"],
+["🎈","Шар","Ш"],
+["🐊","Щука","Щ"],
+["📖","Твёрдый знак","Ъ"],
+["🧀","Сыр","Ы"],
+["🐦","Мягкий знак","Ь"],
+["🚂","Экскаватор","Э"],
+["🌀","Юла","Ю"],
+["🍎","Яблоко","Я"]
+];
+
+function showQuestion(){
+ answered=false;
+
+ const q=questions[current];
+
+ document.getElementById("picture").textContent=q[0];
+ document.getElementById("word").textContent=q[1];
+
+ const correct=q[2];
+
+ let options=[correct];
+
+ while(options.length<3){
+  const random=questions[Math.floor(Math.random()*questions.length)][2];
+
+  if(!options.includes(random)){
+   options.push(random);
+  }
+ }
+
+ options.sort(()=>Math.random()-0.5);
+
+ const area=document.getElementById("options");
+ area.innerHTML="";
+
+ options.forEach(letter=>{
+  const button=document.createElement("button");
+  button.textContent=letter;
+  button.onclick=()=>checkAnswer(letter,button);
+  area.appendChild(button);
+ });
+
+ document.getElementById("message").textContent="Выбери правильную букву!";
+}
+
+function checkAnswer(letter,button){
+ if(answered)return;
+
+ answered=true;
+
+ document.querySelectorAll("#options button").forEach(b=>{
+  b.disabled=true;
+ });
+
+ if(letter===questions[current][2]){
+  score++;
+  document.getElementById("score").textContent=score;
+  document.getElementById("message").textContent="🎉 Правильно! Молодец!";
+  button.style.background="#28a85c";
+  speak("Молодец! Правильно!");
+ }else{
+  document.getElementById("message").textContent=
+  "😊 Правильный ответ: "+questions[current][2];
+  button.style.background="#e87878";
+ }
+}
+
+function nextQuestion(){
+ if(current===questions.length-1){
+  current=0;
+  score=0;
+  document.getElementById("score").textContent=0;
+ }else{
+  current++;
+ }
+
+ showQuestion();
+}
+
+showQuestion();
+
+</script></body>
+</html>
