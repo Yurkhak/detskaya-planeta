@@ -140,3 +140,62 @@ let score=0;
 let answered=false;
 
 function openGame(){
+ document.getElementById("game").style.display="block";
+ document.getElementById("game").scrollIntoView({behavior:"smooth"});
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("animal").textContent=q.animal;
+ document.getElementById("message").textContent="Выбери правильный ответ!";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+
+ q.options.forEach(option=>{
+  const button=document.createElement("button");
+  button.textContent=option;
+  button.onclick=()=>checkAnswer(option,button);
+  area.appendChild(button);
+ });
+}
+
+function checkAnswer(option,button){
+ if(answered)return;
+ answered=true;
+
+ document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+
+ if(option===questions[current].answer){
+  score++;
+  document.getElementById("score").textContent=score;
+  document.getElementById("message").textContent="🎉 Молодец! Юрхъак гордится тобой!";
+  button.style.background="#28a85c";
+ }else{
+  document.getElementById("message").textContent=
+  "😊 Правильный ответ: "+questions[current].answer+". Попробуй дальше!";
+  button.style.background="#e87878";
+ }
+}
+
+function newQuestion(){
+ if(current===questions.length-1){
+  document.getElementById("animal").textContent="🏆";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("message").textContent=
+  "Поздравляем! Ты прошёл игру! Набрано очков: "+score+" из "+questions.length;
+  document.querySelector("#game button:last-of-type").textContent="Играть снова 🔄";
+  current=0;
+  score=0;
+  document.getElementById("score").textContent=0;
+  answered=true;
+  return;
+ }
+
+ current++;
+ showQuestion();
+}
+
+</script></body>
+</html>
