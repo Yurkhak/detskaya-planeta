@@ -2,288 +2,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Алфавит с Юрхъаком — Детская планета</title><style>
+<title>Земная планета — Детская планета</title>
+<style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#dff5ff,#f1e5ff);
- color:#35445c;
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#244b35;
+  background:linear-gradient(135deg,#d9f7df,#dff4ff);
 }
 header{
- background:white;
- text-align:center;
- padding:20px;
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(135deg,#36b86a,#74d8a0);
+  color:white;
 }
-header h1{color:#6b55bd;margin:0}
-.hero{
- text-align:center;
- padding:25px 15px;
- background:linear-gradient(135deg,#8b75e8,#c39bf5);
- color:white;
-}
-.bear{font-size:80px}
-.container{
- max-width:1000px;
- margin:25px auto;
- padding:15px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
- gap:12px;
-}
-.letter{
- background:white;
- border-radius:20px;
- padding:15px 8px;
- text-align:center;
- box-shadow:0 4px 12px #0001;
-}
-.big{
- font-size:55px;
- font-weight:bold;
- color:#7858ce;
-}
-.picture{font-size:38px}
-.word{font-size:18px;font-weight:bold}
-button{
- border:0;
- border-radius:25px;
- padding:12px 20px;
- background:#795bd0;
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- margin:5px;
-}
-.game{
- background:white;
- padding:25px 15px;
- border-radius:25px;
- margin-top:30px;
- text-align:center;
- box-shadow:0 4px 12px #0001;
-}
-.question{font-size:75px;margin:15px}
-.options{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- max-width:400px;
- margin:20px auto;
-}
-.options button{font-size:30px;padding:18px}
-#message{min-height:30px;font-size:19px}
+header h1{font-size:32px;margin:0 0 10px}
+header p{font-size:17px;margin:0}
+.container{max-width:950px;margin:auto;padding:20px}
 .back{
- display:block;
- width:max-content;
- margin:25px auto;
- padding:13px 22px;
- background:#55419e;
- color:white;
- border-radius:25px;
- text-decoration:none;
+  display:inline-block;
+  margin:10px 0 20px;
+  padding:12px 20px;
+  background:#267d4a;
+  color:white;
+  text-decoration:none;
+  border-radius:12px;
 }
-footer{text-align:center;background:white;padding:20px}
-</style></head><body><header>
-<h1>🔤 АЛФАВИТ С ЮРХЪАКОМ</h1>
-<p>Учимся читать и узнавать буквы!</p>
-</header><section class="hero">
-<div class="bear">🐻</div>
-<h2>Привет, друзья!</h2>
-<p>Я Юрхъак! Давай вместе выучим русский алфавит!</p>
-<button onclick="testVoice()">🔊 Проверить голос</button>
-<p id="voiceStatus">Проверка русского голоса</p>
-</section><main class="container"><h2 style="text-align:center">✨ Знакомимся с буквами</h2>
-<div class="grid" id="alphabet"></div><section class="game">
-<h2>🎮 Игра «Найди букву»</h2>
-<p>Посмотри на картинку и найди первую букву слова.</p><div class="question" id="picture">🍉</div>
-<h3 id="word">Арбуз</h3><div class="options" id="options"></div>
-<p id="message">Выбери правильную букву!</p>
-<p>⭐ Очки: <span id="score">0</span></p><button onclick="nextQuestion()">Следующий вопрос ➡️</button>
+h2{text-align:center;color:#267d4a}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 15px #0001;
+}
+.emoji{font-size:55px}
+.card h3{color:#267d4a}
+.card p{line-height:1.5}
+.card a,.card button{
+  display:inline-block;
+  border:0;
+  background:#35a968;
+  color:white;
+  padding:11px 18px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:15px;
+  cursor:pointer;
+}
+.quiz{
+  background:white;
+  margin-top:30px;
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 15px #0001;
+}
+#question{font-size:21px;font-weight:bold;margin:20px 0}
+.answers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+}
+.answers button{
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:#e2f5e8;
+  color:#245b39;
+  font-size:17px;
+  cursor:pointer;
+}
+.answers button:hover{background:#bce9ca}
+#message{font-size:18px;font-weight:bold;min-height:28px}
+#next{
+  background:#267d4a;
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:12px;
+}
+footer{text-align:center;padding:25px;color:#52745e}
+</style>
+</head>
+<body><header>
+  <h1>🌍 Земная планета</h1>
+  <p>Открой удивительный мир нашей Земли!</p>
+</header><div class="container"><a class="back" href="index.html">← На главную</a>
 
-</section><a class="back" href="zemlya.html">⬅ На Земную планету</a>
+<h2>Что будем изучать?</h2><div class="cards">  <div class="card">
+    <div class="emoji">🦁</div>
+    <h3>Мир животных</h3>
+    <p>Познакомься с животными, птицами и обитателями морей.</p>
+    <a href="#quiz">Начать игру 🐾</a>
+  </div>  <div class="card">
+    <div class="emoji">🌳</div>
+    <h3>Природа</h3>
+    <p>Исследуй леса, горы, реки, океаны и времена года.</p>
+    <a href="priroda.html">Исследовать 🌱</a>
+  </div>  <div class="card">
+    <div class="emoji">🔤</div>
+    <h3>Алфавит</h3>
+    <p>Изучай буквы русского алфавита и новые слова.</p>
+    <a href="alfavit.html">Учить буквы</a>
+  </div>  <div class="card">
+    <div class="emoji">📖</div>
+    <h3>Учимся читать</h3>
+    <p>Начни с простых слогов и коротких слов.</p>
+    <a href="#reading">Начать обучение</a>
+  </div></div><section class="quiz" id="quiz">
+  <h2>🐾 Угадай животное!</h2>
+  <p>Посмотри на картинку и выбери правильный ответ.</p>  <div id="question">🐘 Кто это?</div>  <div class="answers" id="answers"></div>  <p id="message"></p>
+  <p id="score">Правильных ответов: 0</p><button id="next" onclick="nextQuestion()">Следующий вопрос ➜</button>
 
-</main><footer>
-🐻 Учись с радостью вместе с Юрхъаком!
+</section><section class="quiz" id="reading">
+  <h2>📖 Учимся читать</h2>
+  <p>Попробуй прочитать простые слова:</p>
+  <div class="cards">
+    <div class="card"><div class="emoji">МА-МА</div><h3>МАМА</h3></div>
+    <div class="card"><div class="emoji">МИ-Р</div><h3>МИР</h3></div>
+    <div class="card"><div class="emoji">ДО-М</div><h3>ДОМ</h3></div>
+  </div>
+</section></div><footer>
+  🌍 Детская планета — учимся, играем и открываем новое!
 </footer><script>
-
-const letters=[
-["А","🍉","Арбуз"],["Б","🥁","Барабан"],
-["В","🚲","Велосипед"],["Г","🍄","Гриб"],
-["Д","🏠","Дом"],["Е","🦝","Енот"],
-["Ё","🦔","Ёж"],["Ж","🦒","Жираф"],
-["З","⭐","Звезда"],["И","🧸","Игрушка"],
-["Й","🧘","Йога"],["К","🐱","Кот"],
-["Л","🦊","Лиса"],["М","🐻","Медведь"],
-["Н","🦏","Носорог"],["О","🍊","Апельсин"],
-["П","🐧","Пингвин"],["Р","🐟","Рыба"],
-["С","🐘","Слон"],["Т","🐯","Тигр"],
-["У","🐌","Улитка"],["Ф","🔦","Фонарь"],
-["Х","🍞","Хлеб"],["Ц","🌸","Цветок"],
-["Ч","☕","Чашка"],["Ш","🎈","Шар"],
-["Щ","🐟","Щука"],["Ъ","📖","Твёрдый знак"],
-["Ы","🧀","Сыр"],["Ь","📖","Мягкий знак"],
-["Э","🚂","Экскаватор"],["Ю","🌀","Юла"],
-["Я","🍎","Яблоко"]
+const questions = [
+  {q:"🐘 Кто это?",a:["Слон","Лев","Заяц"],correct:"Слон"},
+  {q:"🦁 Кто это?",a:["Кошка","Лев","Волк"],correct:"Лев"},
+  {q:"🐧 Кто это?",a:["Пингвин","Орёл","Попугай"],correct:"Пингвин"},
+  {q:"🦒 Кто это?",a:["Лошадь","Жираф","Корова"],correct:"Жираф"},
+  {q:"🐬 Кто это?",a:["Акула","Кит","Дельфин"],correct:"Дельфин"},
+  {q:"🐻 Кто это?",a:["Медведь","Лиса","Волк"],correct:"Медведь"},
+  {q:"🐰 Кто это?",a:["Заяц","Белка","Ёж"],correct:"Заяц"},
+  {q:"🦊 Кто это?",a:["Собака","Лиса","Кошка"],correct:"Лиса"},
+  {q:"🐢 Кто это?",a:["Черепаха","Лягушка","Змея"],correct:"Черепаха"},
+  {q:"🐄 Кто это?",a:["Овца","Корова","Лошадь"],correct:"Корова"}
 ];
-
-let russianVoice=null;
-
-function loadVoices(){
- if(!("speechSynthesis" in window)){
-  document.getElementById("voiceStatus").textContent=
-  "Браузер не поддерживает озвучивание.";
-  return;
- }
-
- const voices=speechSynthesis.getVoices();
-
- russianVoice=
- voices.find(v=>v.lang.toLowerCase()==="ru-ru") ||
- voices.find(v=>v.lang.toLowerCase().startsWith("ru")) ||
- null;
-
- document.getElementById("voiceStatus").textContent=
- russianVoice
- ? "✅ Русский голос найден: "+russianVoice.name
- : "⚠️ Русский голос пока не найден.";
-}
- speechSynthesis.onvoiceschanged=loadVoices;
- loadVoices();
-}
-
-function speak(text){
- if(!("speechSynthesis" in window)){
-  alert("Ваш браузер не поддерживает озвучивание.");
-  return;
- }
-
- speechSynthesis.cancel();
-
- loadVoices();
-
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ru-RU";
- utterance.rate=0.75;
- utterance.pitch=1.1;
-
- if(russianVoice){
-  utterance.voice=russianVoice;
- }
-
- utterance.onerror=function(){
-  document.getElementById("voiceStatus").textContent=
-  "Не удалось запустить голос. Проверь настройки телефона.";
- };
-
- speechSynthesis.speak(utterance);
-}
-
-function testVoice(){
- speak("Привет, друзья! Я Юрхъак. Давайте учить русский алфавит!");
-}
-
-const alphabet=document.getElementById("alphabet");
-
-letters.forEach(item=>{
- const card=document.createElement("div");
- card.className="letter";
-
- const big=document.createElement("div");
- big.className="big";
- big.textContent=item[0];
-
- const picture=document.createElement("div");
- picture.className="picture";
- picture.textContent=item[1];
-
- const word=document.createElement("div");
- word.className="word";
- word.textContent=item[2];
-
- const button=document.createElement("button");
- button.textContent="🔊 Слушать";
- button.onclick=()=>speak(item[0]+". "+item[2]);
-
- card.append(big,picture,word,button);
- alphabet.appendChild(card);
-});
-
-const questions=letters
-.filter(item=>!["Ъ","Ь","Ы"].includes(item[0]))
-.map(item=>[item[1],item[2],item[0]]);
 
 let current=0;
 let score=0;
 let answered=false;
 
 function showQuestion(){
- answered=false;
- const q=questions[current];
+  answered=false;
+  const item=questions[current];
+  document.getElementById("question").textContent=item.q;
+  document.getElementById("message").textContent="";
+  document.getElementById("answers").innerHTML="";
 
- document.getElementById("picture").textContent=q[0];
- document.getElementById("word").textContent=q[1];
+  item.a.forEach(answer=>{
+    const button=document.createElement("button");
+    button.textContent=answer;
+    button.onclick=()=>checkAnswer(answer);
+    document.getElementById("answers").appendChild(button);
+  });
 
- let options=[q[2]];
-
- while(options.length<3){
-  const random=questions[Math.floor(Math.random()*questions.length)][2];
-  if(!options.includes(random))options.push(random);
- }
-
- options.sort(()=>Math.random()-0.5);
-
- const area=document.getElementById("options");
- area.innerHTML="";
-
- options.forEach(letter=>{
-  const button=document.createElement("button");
-  button.textContent=letter;
-  button.onclick=()=>checkAnswer(letter,button);
-  area.appendChild(button);
- });
-
- document.getElementById("message").textContent=
- "Выбери правильную букву!";
+  document.getElementById("next").textContent=
+    current===questions.length-1 ? "Посмотреть результат 🏆" : "Следующий вопрос ➜";
 }
 
-function checkAnswer(letter,button){
- if(answered)return;
- answered=true;
+function checkAnswer(answer){
+  if(answered)return;
+  answered=true;
 
- document.querySelectorAll("#options button").forEach(b=>{
-  b.disabled=true;
- });
+  const correct=questions[current].correct;
+  const buttons=document.querySelectorAll(".answers button");
 
- if(letter===questions[current][2]){
-  score++;
-  document.getElementById("score").textContent=score;
-  document.getElementById("message").textContent=
-  "🎉 Правильно! Юрхъак гордится тобой!";
-  button.style.background="#28a85c";
-  speak("Молодец! Правильно!");
- }else{
-  document.getElementById("message").textContent=
-  "😊 Правильный ответ: "+questions[current][2];
-  button.style.background="#e87878";
- }
+  buttons.forEach(button=>{
+    button.disabled=true;
+    if(button.textContent===correct){
+      button.style.background="#a8e6b5";
+    }
+  });
+
+  if(answer===correct){
+    score++;
+    document.getElementById("message").textContent="🎉 Правильно! Молодец!";
+  }else{
+    document.getElementById("message").textContent="😊 Правильный ответ: "+correct;
+  }
+
+  document.getElementById("score").textContent="Правильных ответов: "+score;
 }
 
 function nextQuestion(){
- current=(current+1)%questions.length;
- if(current===0){
+  if(!answered){
+    document.getElementById("message").textContent="Сначала выбери ответ!";
+    return;
+  }
+
+  if(current===questions.length-1){
+    document.getElementById("question").textContent=
+      "🏆 Игра окончена! Твой результат: "+score+" из "+questions.length;
+    document.getElementById("answers").innerHTML="";
+    document.getElementById("message").textContent=
+      score>=8 ? "Прекрасный результат! 🌟" : "Молодец! Попробуй ещё раз! 💚";
+    document.getElementById("next").textContent="Играть снова 🔄";
+    document.getElementById("next").onclick=restart;
+    return;
+  }
+
+  current++;
+  showQuestion();
+}
+
+function restart(){
+  current=0;
   score=0;
-  document.getElementById("score").textContent=0;
- }
- showQuestion();
+  document.getElementById("score").textContent="Правильных ответов: 0";
+  document.getElementById("next").onclick=nextQuestion;
+  showQuestion();
 }
 
 showQuestion();
-
 </script></body>
 </html>
-
-if("speechSynthesis" in window){
