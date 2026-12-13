@@ -2,255 +2,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Земная планета — мир Юрхъака</title><style>
+<title>Алфавит с Юрхъаком — Детская планета</title><style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#d9f7df,#dff4ff);
- color:#244b3a;
+ background:linear-gradient(135deg,#dff5ff,#f1e5ff);
+ color:#35445c;
 }
-
 header{
- text-align:center;
- padding:22px;
  background:white;
+ text-align:center;
+ padding:20px;
 }
-
-header h1{
- color:#24965b;
- margin:0;
-}
-
+header h1{color:#6b55bd;margin:0}
 .hero{
  text-align:center;
- padding:30px 15px;
- background:linear-gradient(135deg,#48c98a,#8bdcba);
+ padding:25px 15px;
+ background:linear-gradient(135deg,#8b75e8,#c39bf5);
  color:white;
 }
-
-.bear{font-size:85px}
-.hero h2{font-size:28px}
-
+.bear{font-size:80px}
 .container{
  max-width:1000px;
  margin:25px auto;
  padding:15px;
 }
-
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:12px;
 }
-
-.card{
- display:block;
+.letter{
  background:white;
- padding:23px 15px;
- border-radius:22px;
+ border-radius:20px;
+ padding:15px 8px;
  text-align:center;
- box-shadow:0 5px 15px #0001;
+ box-shadow:0 4px 12px #0001;
 }
-
-.card .emoji{font-size:55px}
-.card h3{color:#24965b}
-
+.big{
+ font-size:55px;
+ font-weight:bold;
+ color:#7858ce;
+}
+.picture{font-size:38px}
+.word{font-size:18px;font-weight:bold}
 button{
  border:0;
  border-radius:25px;
- padding:13px 22px;
- background:#35b978;
+ padding:12px 20px;
+ background:#795bd0;
  color:white;
- font-size:17px;
+ font-size:16px;
  font-weight:bold;
  cursor:pointer;
+ margin:5px;
 }
-
-button:disabled{
- opacity:0.8;
- cursor:default;
-}
-
 .game{
  background:white;
- border-radius:25px;
  padding:25px 15px;
- margin-top:25px;
+ border-radius:25px;
+ margin-top:30px;
  text-align:center;
- box-shadow:0 5px 15px #0001;
+ box-shadow:0 4px 12px #0001;
 }
-
-.animal{
- font-size:100px;
- margin:15px;
-}
-
-.answers{
+.question{font-size:75px;margin:15px}
+.options{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
- max-width:450px;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ max-width:400px;
  margin:20px auto;
 }
-
-.answers button{
- width:100%;
- background:#65bde8;
-}
-
-#message{
- font-size:19px;
- min-height:30px;
-}
-
-#score{
- font-weight:bold;
- color:#24965b;
-}
-
+.options button{font-size:30px;padding:18px}
+#message{min-height:30px;font-size:19px}
 .back{
  display:block;
  width:max-content;
  margin:25px auto;
  padding:13px 22px;
- background:#267d55;
+ background:#55419e;
  color:white;
  border-radius:25px;
  text-decoration:none;
 }
-
-footer{
- text-align:center;
- padding:20px;
- background:white;
-}
+footer{text-align:center;background:white;padding:20px}
 </style></head><body><header>
-<h1>🌍 ЗЕМНАЯ ПЛАНЕТА</h1>
-<p>Мир животных, природы и знаний</p>
+<h1>🔤 АЛФАВИТ С ЮРХЪАКОМ</h1>
+<p>Учимся читать и узнавать буквы!</p>
 </header><section class="hero">
-<div>🌳 🦋 🌼 🐘</div>
 <div class="bear">🐻</div>
 <h2>Привет, друзья!</h2>
-<p>Я Юрхъак! Давай вместе исследовать нашу планету!</p>
-</section><main class="container"><h2 style="text-align:center">✨ Выбери своё приключение</h2><div class="grid"><div class="card">
-<div class="emoji">🐾</div>
-<h3>Мир животных</h3>
-<p>Узнавай животных и проверяй свои знания.</p>
-<button onclick="openGame()">Играть</button>
-</div><a class="card" href="priroda.html" style="text-decoration:none;color:inherit">
-<div class="emoji">🌱</div>
-<h3>Природа</h3>
-<p>Леса, горы, реки, океаны и времена года.</p>
-<button type="button">Исследовать 🌳</button>
-<a class="card" href="alfavit.html" style="text-decoration:none;color:inherit">
-<div class="emoji">🔤</div>
-<h3>Алфавит</h3>
-<p>Изучай буквы, слушай их и играй!</p>
-<button type="button">Учиться 🔤</button>
-</a>
-</div><div class="card">
-<div class="emoji">📖</div>
-<h3>Учимся читать</h3>
-<p>Учись читать первые слова и предложения.</p>
-</div></div><section class="game" id="game" style="display:none"><h2>🐻 Угадай животное с Юрхъаком!</h2>
-<p>Посмотри на картинку и выбери правильный ответ.</p><div class="animal" id="animal">🦊</div><h3>Кто это?</h3><div class="answers" id="answers"></div><p id="message">Выбери правильный ответ!</p><p>⭐ Очки: <span id="score">0</span></p><button id="nextButton" onclick="newQuestion()">Следующий вопрос ➡️</button>
+<p>Я Юрхъак! Давай вместе выучим русский алфавит!</p>
+<button onclick="testVoice()">🔊 Проверить голос</button>
+<p id="voiceStatus">Проверка русского голоса</p>
+</section><main class="container"><h2 style="text-align:center">✨ Знакомимся с буквами</h2>
+<div class="grid" id="alphabet"></div><section class="game">
+<h2>🎮 Игра «Найди букву»</h2>
+<p>Посмотри на картинку и найди первую букву слова.</p><div class="question" id="picture">🍉</div>
+<h3 id="word">Арбуз</h3><div class="options" id="options"></div>
+<p id="message">Выбери правильную букву!</p>
+<p>⭐ Очки: <span id="score">0</span></p><button onclick="nextQuestion()">Следующий вопрос ➡️</button>
 
-</section><a class="back" href="index.html">⬅ На главную</a>
+</section><a class="back" href="zemlya.html">⬅ На Земную планету</a>
 
 </main><footer>
-🐻 Юрхъак ждёт тебя! До новых приключений!
+🐻 Учись с радостью вместе с Юрхъаком!
 </footer><script>
 
-const questions=[
-{animal:"🦊",answer:"Лиса",options:["Кошка","Лиса","Собака","Медведь"]},
-{animal:"🐘",answer:"Слон",options:["Лошадь","Слон","Тигр","Заяц"]},
-{animal:"🦁",answer:"Лев",options:["Лев","Волк","Кот","Лиса"]},
-{animal:"🐧",answer:"Пингвин",options:["Утка","Орёл","Пингвин","Курица"]},
-{animal:"🐸",answer:"Лягушка",options:["Змея","Черепаха","Лягушка","Рыба"]},
-{animal:"🐼",answer:"Панда",options:["Медведь","Панда","Коала","Лиса"]},
-{animal:"🦒",answer:"Жираф",options:["Зебра","Жираф","Лошадь","Верблюд"]},
-{animal:"🐬",answer:"Дельфин",options:["Акула","Кит","Дельфин","Тюлень"]},
- {animal:"🐢",answer:"Черепаха",options:["Лягушка","Черепаха","Крокодил","Ящерица"]},
-{animal:"🦓",answer:"Зебра",options:["Лошадь","Осёл","Зебра","Корова"]}
+const letters=[
+["А","🍉","Арбуз"],["Б","🥁","Барабан"],
+["В","🚲","Велосипед"],["Г","🍄","Гриб"],
+["Д","🏠","Дом"],["Е","🦝","Енот"],
+["Ё","🦔","Ёж"],["Ж","🦒","Жираф"],
+["З","⭐","Звезда"],["И","🧸","Игрушка"],
+["Й","🧘","Йога"],["К","🐱","Кот"],
+["Л","🦊","Лиса"],["М","🐻","Медведь"],
+["Н","🦏","Носорог"],["О","🍊","Апельсин"],
+["П","🐧","Пингвин"],["Р","🐟","Рыба"],
+["С","🐘","Слон"],["Т","🐯","Тигр"],
+["У","🐌","Улитка"],["Ф","🔦","Фонарь"],
+["Х","🍞","Хлеб"],["Ц","🌸","Цветок"],
+["Ч","☕","Чашка"],["Ш","🎈","Шар"],
+["Щ","🐟","Щука"],["Ъ","📖","Твёрдый знак"],
+["Ы","🧀","Сыр"],["Ь","📖","Мягкий знак"],
+["Э","🚂","Экскаватор"],["Ю","🌀","Юла"],
+["Я","🍎","Яблоко"]
 ];
+
+let russianVoice=null;
+
+function loadVoices(){
+ if(!("speechSynthesis" in window)){
+  document.getElementById("voiceStatus").textContent=
+  "Браузер не поддерживает озвучивание.";
+  return;
+ }
+
+ const voices=speechSynthesis.getVoices();
+
+ russianVoice=
+ voices.find(v=>v.lang.toLowerCase()==="ru-ru") ||
+ voices.find(v=>v.lang.toLowerCase().startsWith("ru")) ||
+ null;
+
+ document.getElementById("voiceStatus").textContent=
+ russianVoice
+ ? "✅ Русский голос найден: "+russianVoice.name
+ : "⚠️ Русский голос пока не найден.";
+}
+ speechSynthesis.onvoiceschanged=loadVoices;
+ loadVoices();
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Ваш браузер не поддерживает озвучивание.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ loadVoices();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="ru-RU";
+ utterance.rate=0.75;
+ utterance.pitch=1.1;
+
+ if(russianVoice){
+  utterance.voice=russianVoice;
+ }
+
+ utterance.onerror=function(){
+  document.getElementById("voiceStatus").textContent=
+  "Не удалось запустить голос. Проверь настройки телефона.";
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function testVoice(){
+ speak("Привет, друзья! Я Юрхъак. Давайте учить русский алфавит!");
+}
+
+const alphabet=document.getElementById("alphabet");
+
+letters.forEach(item=>{
+ const card=document.createElement("div");
+ card.className="letter";
+
+ const big=document.createElement("div");
+ big.className="big";
+ big.textContent=item[0];
+
+ const picture=document.createElement("div");
+ picture.className="picture";
+ picture.textContent=item[1];
+
+ const word=document.createElement("div");
+ word.className="word";
+ word.textContent=item[2];
+
+ const button=document.createElement("button");
+ button.textContent="🔊 Слушать";
+ button.onclick=()=>speak(item[0]+". "+item[2]);
+
+ card.append(big,picture,word,button);
+ alphabet.appendChild(card);
+});
+
+const questions=letters
+.filter(item=>!["Ъ","Ь","Ы"].includes(item[0]))
+.map(item=>[item[1],item[2],item[0]]);
 
 let current=0;
 let score=0;
 let answered=false;
 
-function openGame(){
- document.getElementById("game").style.display="block";
- document.getElementById("game").scrollIntoView({behavior:"smooth"});
- showQuestion();
-}
-
 function showQuestion(){
  answered=false;
-
  const q=questions[current];
 
- document.getElementById("animal").textContent=q.animal;
- document.getElementById("message").textContent="Выбери правильный ответ!";
+ document.getElementById("picture").textContent=q[0];
+ document.getElementById("word").textContent=q[1];
 
- const area=document.getElementById("answers");
+ let options=[q[2]];
+
+ while(options.length<3){
+  const random=questions[Math.floor(Math.random()*questions.length)][2];
+  if(!options.includes(random))options.push(random);
+ }
+
+ options.sort(()=>Math.random()-0.5);
+
+ const area=document.getElementById("options");
  area.innerHTML="";
 
- q.options.forEach(option=>{
+ options.forEach(letter=>{
   const button=document.createElement("button");
-  button.textContent=option;
-  button.onclick=()=>checkAnswer(option,button);
+  button.textContent=letter;
+  button.onclick=()=>checkAnswer(letter,button);
   area.appendChild(button);
  });
 
- document.getElementById("nextButton").textContent="Следующий вопрос ➡️";
+ document.getElementById("message").textContent=
+ "Выбери правильную букву!";
 }
 
-function checkAnswer(option,button){
+function checkAnswer(letter,button){
  if(answered)return;
-
  answered=true;
 
- document.querySelectorAll("#answers button").forEach(b=>{
+ document.querySelectorAll("#options button").forEach(b=>{
   b.disabled=true;
  });
 
- if(option===questions[current].answer){
+ if(letter===questions[current][2]){
   score++;
   document.getElementById("score").textContent=score;
-  document.getElementById("message").textContent="🎉 Молодец! Юрхъак гордится тобой!";
+  document.getElementById("message").textContent=
+  "🎉 Правильно! Юрхъак гордится тобой!";
   button.style.background="#28a85c";
+  speak("Молодец! Правильно!");
  }else{
   document.getElementById("message").textContent=
-  "😊 Правильный ответ: "+questions[current].answer+". Попробуй дальше!";
+  "😊 Правильный ответ: "+questions[current][2];
   button.style.background="#e87878";
  }
 }
 
-function newQuestion(){
-
- if(current===questions.length-1){
-
-  document.getElementById("animal").textContent="🏆";
-  document.getElementById("answers").innerHTML="";
-
-  document.getElementById("message").textContent=
-  "Поздравляем! Ты прошёл игру! Набрано очков: "+score+" из "+questions.length;
-
-  document.getElementById("nextButton").textContent="Играть снова 🔄";
-
-  current=0;
+function nextQuestion(){
+ current=(current+1)%questions.length;
+ if(current===0){
   score=0;
   document.getElementById("score").textContent=0;
-  answered=true;
-
-  return;
  }
-
- current++;
  showQuestion();
 }
 
+showQuestion();
+
 </script></body>
 </html>
+
+if("speechSynthesis" in window){
