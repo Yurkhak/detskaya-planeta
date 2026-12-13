@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Природа — Земная планета</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#e9f8e9;
+ color:#254c35;
+}
+header{
+ text-align:center;
+ padding:22px;
+ background:white;
+}
+header h1{color:#25965a;margin:0}
+.hero{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#35bd79,#8edb9c,#b7e9a1);
+ color:white;
+}
+.hero .bear{font-size:85px}
+.hero h2{font-size:29px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.container>h2{text-align:center}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:white;
+ padding:22px 15px;
+ border-radius:22px;
+ text-align:center;
+ box-shadow:0 5px 15px #0001;
+}
+.card .emoji{font-size:60px}
+.card h3{color:#25965a}
+.card p{line-height:1.5}
+.game{
+ margin-top:30px;
+ background:white;
+ padding:25px 15px;
+ border-radius:24px;
+ text-align:center;
+ box-shadow:0 5px 15px #0001;
+}
+.question{font-size:21px;font-weight:bold}
+.answers{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ max-width:500px;
+ margin:20px auto;
+}
+button{
+ padding:14px;
+ border:0;
+ border-radius:15px;
+ background:#54bd7b;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.75}
+#message{font-size:19px;min-height:28px}
+.back{
+ display:block;
+ width:max-content;
+ margin:25px auto;
+ padding:13px 22px;
+ background:#26834e;
+ color:white;
+ text-decoration:none;
+ border-radius:25px;
+ font-weight:bold;
+}
+footer{text-align:center;padding:20px;background:white}
+@media(max-width:450px){
+ .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><header>
+<h1>🌳 ПРИРОДА</h1>
+<p>Земная планета — мир Юрхъака</p>
+</header><section class="hero">
+<div>🌲 🦋 🌸 🏔️ 🌊</div>
+<div class="bear">🐻</div>
+<h2>Привет, исследователь!</h2>
+<p>Давай узнаем секреты удивительной природы нашей Земли!</p>
+</section><main class="container"><h2>🌍 Открой удивительный мир природы</h2><div class="grid"><div class="card">
+<div class="emoji">🌲</div>
+<h3>Леса</h3>
+<p>Узнай, какие деревья растут в лесах и кто там живёт.</p>
+</div><div class="card">
+<div class="emoji">🏔️</div>
+<h3>Горы</h3>
+<p>Познакомься с высокими горами, скалами и ледниками.</p>
+</div><div class="card">
+<div class="emoji">🌊</div>
+<h3>Реки и океаны</h3>
+<p>Открой подводный мир и узнай, откуда берутся реки.</p>
+</div><div class="card">
+<div class="emoji">🌺</div>
+<h3>Цветы и растения</h3>
+<p>Узнай, как растут цветы, деревья и другие растения.</p>
+</div><div class="card">
+<div class="emoji">☀️</div>
+<h3>Погода</h3>
+<p>Познакомься с дождём, снегом, ветром и радугой.</p>
+</div><div class="card">
+<div class="emoji">🍂</div>
+<h3>Времена года</h3>
+<p>Узнай, чем отличаются весна, лето, осень и зима.</p>
+</div></div><section class="game">
+<h2>🧠 Викторина Юрхъака</h2>
+<p>Проверь, насколько хорошо ты знаешь природу!</p><div id="question" class="question"></div>
+<div id="answers" class="answers"></div>
+<p id="message">Выбери правильный ответ!</p>
+<p>⭐ Очки: <span id="score">0</span></p>
+<button onclick="nextQuestion()">Следующий вопрос ➡️</button>
+</section><a class="back" href="zemlya.html">⬅ Вернуться на Земную планету</a>
+
+</main><footer>
+🐻 Юрхъак желает тебе новых открытий!
+</footer><script>
+const questions=[
+{q:"Какое дерево зимой остаётся зелёным?",a:["Берёза","Ель","Дуб","Клён"],correct:"Ель"},
+{q:"Что даёт нам свет и тепло?",a:["Луна","Солнце","Облако","Снег"],correct:"Солнце"},
+{q:"Где живут многие морские рыбы?",a:["В океане","В пустыне","В лесу","В горах"],correct:"В океане"},
+{q:"Как называется замёрзшая вода?",a:["Пар","Дождь","Лёд","Туман"],correct:"Лёд"},
+{q:"В какое время года листья часто желтеют?",a:["Весной","Летом","Осенью","Зимой"],correct:"Осенью"},
+{q:"Что помогает растениям расти?",a:["Вода и свет","Пластик","Камни","Песок без воды"],correct:"Вода и свет"}
+];
+  let current=0;
+let score=0;
+let answered=false;
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("message").textContent="Выбери правильный ответ!";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach(option=>{
+  const btn=document.createElement("button");
+  btn.textContent=option;
+  btn.onclick=()=>checkAnswer(option,btn);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(option,button){
+ if(answered)return;
+ answered=true;
+ document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+ if(option===questions[current].correct){
+  score++;
+  document.getElementById("score").textContent=score;
+  document.getElementById("message").textContent="🎉 Правильно! Молодец!";
+  button.style.background="#188b4a";
+ }else{
+  document.getElementById("message").textContent="😊 Правильный ответ: "+questions[current].correct;
+  button.style.background="#d66b6b";
+ }
+}
+
+function nextQuestion(){
+ if(current===questions.length-1){
+  if(answered){
+   document.getElementById("question").textContent="🏆 Викторина завершена!";
+   document.getElementById("answers").innerHTML="";
+   document.getElementById("message").textContent="Ты набрал "+score+" из "+questions.length+" очков!";
+   document.querySelector(".game button").textContent="Играть снова 🔄";
+   current=0;
+   score=0;
+   document.getElementById("score").textContent=0;
+   answered=false;
+   return;
+  }
+ }
+ if(!answered){
+  document.getElementById("message").textContent="Сначала выбери ответ!";
+  return;
+ }
+ current++;
+ showQuestion();
+}
+
+showQuestion();
+</script></body>
+</html>
